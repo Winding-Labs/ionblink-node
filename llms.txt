@@ -1,0 +1,30 @@
+# ionblink-node
+
+> IonBlink's server SDK for JavaScript and TypeScript: send product events from Node 18+, Bun, Deno, Cloudflare Workers and Vercel Edge. Fetch only, zero dependencies, about 4 KB gzipped. `new IonBlink(process.env.IONBLINK_SECRET_KEY)`, then `ib.event(name, props, { userId })`; flush before a serverless function returns.
+
+The secret key (`ib_sk_…`) comes from the IonBlink app (Settings → Sites → Server keys) and stays on the server. Events queue in memory and go out in batches; `await ib.flush()` sends them now and never rejects. Server events join a visitor's browser session through `whoFrom(req.headers)`, which reads the `x-ionblink-anon` and `x-ionblink-session` headers set from the browser SDK's `ionblink.ids()`.
+
+## Docs
+
+- [Quickstart](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#quickstart): install and the first event
+- [API reference](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#api-reference): every method and option, with defaults
+- [Join server events to browser sessions](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#join-server-events-to-browser-sessions): `whoFrom` and the browser snippet
+- [Framework recipes](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#framework-recipes): Express, Hono, Next.js App Router, Cloudflare Workers, AWS Lambda, Vercel, Deno, Bun
+- [Serverless rules](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#serverless-rules): when and how to flush on each runtime
+- [Errors and debugging](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#errors-and-debugging): constructor errors, `onError` codes, `debug: true`
+- [Privacy](https://github.com/Winding-Labs/ionblink-node/blob/main/README.md#privacy): ids, traits and what is sent
+
+## For agents
+
+- [AGENTS.md](https://github.com/Winding-Labs/ionblink-node/blob/main/AGENTS.md): step-by-step install into a project (framework detection, env, client module, flush rules, verification), and rules for contributors
+
+## Reference
+
+- [Wire protocol v1, server part](https://github.com/Winding-Labs/ionblink-node/blob/main/src/protocol.ts): `POST /v1/batch` body, limits and answers
+- [Full protocol](https://github.com/Winding-Labs/ionblink-js/blob/main/PROTOCOL.md): browser and React Native lanes
+- [CHANGELOG](https://github.com/Winding-Labs/ionblink-node/blob/main/CHANGELOG.md)
+
+## Optional
+
+- [Examples](https://github.com/Winding-Labs/ionblink-node/tree/main/examples): Hono, Next.js App Router, Cloudflare Worker
+- [IonBlink docs](https://ionblink.com/docs)

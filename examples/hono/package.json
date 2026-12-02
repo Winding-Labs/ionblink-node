@@ -1,0 +1,12 @@
+{
+  "name": "ionblink-example-hono",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run index.ts"
+  },
+  "dependencies": {
+    "hono": "4.13.23",
+    "ionblink-node": "file:../.."
+  }
+}

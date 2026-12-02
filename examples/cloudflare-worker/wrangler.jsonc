@@ -1,0 +1,6 @@
+{
+  "name": "ionblink-example",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01"
+  // IONBLINK_SECRET_KEY is a secret: `wrangler secret put IONBLINK_SECRET_KEY`, and .dev.vars for `wrangler dev`.
+}
