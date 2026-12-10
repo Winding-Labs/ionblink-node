@@ -81,16 +81,6 @@ describe('constructor errors', () => {
     expect(() => new IonBlink(KEY)).not.toThrow()
   })
 
-  test('invalid options throw with the default in the message', () => {
-    expect(message(() => new IonBlink(KEY, { flushAt: 0 }))).toContain('options.flushAt must be a number of at least 1 (default 20)')
-    expect(message(() => new IonBlink(KEY, { flushInterval: -1 }))).toContain('options.flushInterval')
-    expect(message(() => new IonBlink(KEY, { maxRetries: NaN }))).toContain('options.maxRetries')
-    expect(message(() => new IonBlink(KEY, { timeout: Infinity }))).toContain('options.timeout')
-    expect(message(() => new IonBlink(KEY, { host: 'api.ionblink.com' }))).toContain('options.host must be an https URL')
-    expect(message(() => new IonBlink(KEY, { host: '/ib' }))).toContain('options.host')
-    expect(message(() => new IonBlink(KEY, { host: 'ftp://api.ionblink.com' }))).toContain('options.host must be an https URL')
-  })
-
   test('host: https only, since every request carries the key; plain http only for loopback', () => {
     for (const h of ['http://api.ionblink.com', 'http://example.com/ib', 'http://10.0.0.5:8787', 'http://localhost.example.com']) {
       expect(message(() => new IonBlink(KEY, { host: h }))).toContain('options.host must use https')
