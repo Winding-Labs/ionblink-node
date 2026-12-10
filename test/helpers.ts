@@ -24,17 +24,6 @@ export async function gunzip(b: ArrayBuffer): Promise<string> {
   return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 }
 
-export const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
-
-/** Polls until `cond()` is true; fails the test after `ms`. */
-export async function until(cond: () => boolean, ms = 1000): Promise<void> {
-  const end = Date.now() + ms
-  while (!cond()) {
-    if (Date.now() > end) throw new Error('until: timed out')
-    await sleep(2)
-  }
-}
-
 /** Answers with the script in order; the last answer repeats; an empty script answers 202 `{ ok: true }`. */
 export function fakeFetch(...script: Answer[]): { fetch: FetchLike; sent: Sent[] } {
   const sent: Sent[] = []
