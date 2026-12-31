@@ -6,7 +6,7 @@
     "start": "bun run index.ts"
   },
   "dependencies": {
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "ionblink-node": "file:../.."
   }
 }
